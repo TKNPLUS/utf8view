@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unicode Code Point Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&family=Noto+Sans+JP&family=Noto+Sans+KR&family=Noto+Sans+Math&family=Noto+Sans+Mono&family=Noto+Sans+SC&family=Noto+Sans+Symbols+2&family=Noto+Sans+Symbols&family=Noto+Sans+TC&family=Noto+Sans&family=Noto+Sans+Arabic&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="content-wrapper">
+        <main>
+            
+            <div class="slider-container plane" id="plane-slider-container">
+                <div class="labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>10</span></div>
+                <input type="range" id="slider-plane" min="0" max="16" value="0">
+            </div>
+            <div class="slider-container top">
+                <div class="labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+                <input type="range" id="slider-a" min="0" max="15" value="0">
+            </div>
+            <div class="center-area">
+                <div class="slider-container left">
+                    <div class="labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+                    <input type="range" id="slider-b" min="0" max="15" value="0" orient="vertical">
+                </div>
+                <div id="char-display-wrapper">
+                    <div id="block-name">Basic Latin</div>
+                    <div id="char-display"></div>
+                </div>
+                <div class="slider-container right">
+                    <div class="labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+                    <input type="range" id="slider-d" min="0" max="15" value="0" orient="vertical">
+                </div>
+            </div>
+            <div class="slider-container bottom">
+                <input type="range" id="slider-c" min="0" max="15" value="0">
+                <div class="labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+            </div>
+        </main>
+        <div id="range-viewer">
+            <div id="range-indicator"></div>
+        </div>
+        <div id="block-tooltip"></div>
+        <div id="block-tooltip-large"></div>
+    </div>
+
+    <footer>
+        <div class="info-line">
+            <code id="codepoint-hex">U+0000</code>
+            <code id="codepoint-dec">0</code>
+        </div>
+        <div class="links-line">
+            <a id="wiktionary-link" href="https://en.wiktionary.org/wiki/U+0000" target="_blank" rel="noopener">Wiktionary</a>
+            <a id="codepoints-link" href="https://codepoints.net/U+0000" target="_blank" rel="noopener">codepoints.net</a>
+        </div>
+        <div class="optional-container">
+            <input type="checkbox" id="optional-plane-toggle">
+            <label for="optional-plane-toggle">5th digit (Plane)</label>
+        </div>
+        <div class="controls-line">
+            <button id="random-btn">Random</button>
+            <input type="text" id="jump-input" maxlength="2" placeholder="Jump">
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>
