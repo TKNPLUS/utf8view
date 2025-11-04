@@ -256,7 +256,17 @@ document.addEventListener('DOMContentLoaded', () => {
         blockNameDisplay.textContent = blockName;
         codepointHex.textContent = hex;
         codepointDec.textContent = dec;
-        wiktionaryLink.href = `https://en.wiktionary.org/wiki/U+${hex}`;
+        // Prefer linking to the character page on Wiktionary when printable; fall back to U+ page
+        if (!isNonRenderable && blockName !== 'No Block') {
+            try {
+                const ch = String.fromCodePoint(codePoint);
+                wiktionaryLink.href = `https://en.wiktionary.org/wiki/${encodeURIComponent(ch)}`;
+            } catch (e) {
+                wiktionaryLink.href = `https://en.wiktionary.org/wiki/U+${hex}`;
+            }
+        } else {
+            wiktionaryLink.href = `https://en.wiktionary.org/wiki/U+${hex}`;
+        }
         codepointsLink.href = `https://codepoints.net/U+${hex}`;
 
         // Update range viewer indicator (respect plane mode)
@@ -456,6 +466,43 @@ document.addEventListener('DOMContentLoaded', () => {
     rangeViewer.addEventListener('mouseleave', () => {
         blockTooltip.style.display = 'none';
         blockTooltipLarge.style.display = 'none';
+    });
+
+    // Click-to-copy on the character display
+    charDisplayWrapper.style.cursor = 'pointer';
+    charDisplayWrapper.addEventListener('click', async () => {
+        if (charDisplayWrapper.classList.contains('unassigned')) return;
+        const cp = parseInt(codepointDec.textContent, 10);
+        if (Number.isNaN(cp)) return;
+        const ch = String.fromCodePoint(cp);
+        // copy to clipboard with fallback
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(ch);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = ch;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            // show transient confirmation in the large tooltip
+            const hex = cp.toString(16).toUpperCase().padStart(4, '0');
+            blockTooltipLarge.textContent = `Copied: ${ch}  U+${hex}`;
+            blockTooltipLarge.style.display = 'block';
+            // position near center of charDisplayWrapper
+            const rect = charDisplayWrapper.getBoundingClientRect();
+            let left = rect.left + (rect.width / 2) - (blockTooltipLarge.offsetWidth / 2);
+            let top = rect.top - blockTooltipLarge.offsetHeight - 8;
+            if (left < 8) left = 8;
+            if (top < 8) top = rect.bottom + 8;
+            blockTooltipLarge.style.left = `${Math.round(left)}px`;
+            blockTooltipLarge.style.top = `${Math.round(top)}px`;
+            setTimeout(() => { blockTooltipLarge.style.display = 'none'; }, 1100);
+        } catch (err) {
+            // ignore copy errors silently
+        }
     });
 
     rangeViewer.addEventListener('click', e => {
