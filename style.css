@@ -357,6 +357,41 @@ footer {
     }
 }
 
+/* Mobile layout fixes: avoid bottom slider overlapping the character area */
+@media (max-width: 720px) {
+    main {
+        aspect-ratio: auto;
+        max-height: none;
+        grid-template-rows: auto auto auto auto; /* allow rows to size naturally */
+    }
+    .center-area {
+        /* stack center area into a single column so sliders don't overlap the char area */
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .slider-container.left, .slider-container.right {
+        /* make vertical sliders span full width and appear above/below the char area */
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+    }
+    .slider-container.left .labels, .slider-container.right .labels {
+        /* keep reversed labels but shrink spacing on mobile */
+        padding: 2px 0;
+        font-size: 7px;
+    }
+    .slider-container.bottom {
+        order: 3;
+    }
+    #char-display {
+        /* reduce maximum font on small screens to avoid overflow */
+        font-size: clamp(20px, 18vmin, 120px);
+    }
+    #range-viewer {
+        height: 40vh; /* reduce height so it doesn't push into footer */
+    }
+}
+
 footer a {
     color: var(--quiet-text);
     text-decoration: none;
